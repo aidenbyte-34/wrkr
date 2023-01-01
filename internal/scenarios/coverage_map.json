@@ -1,0 +1,159 @@
+{
+  "FR11": [
+    "TestScenarioPolicyCheckContracts",
+    "TestScenarioEpic7PolicyOutcomesAndProofRecords"
+  ],
+  "FR12": [
+    "TestScenarioProfileComplianceAndScoreDeterminism",
+    "TestScenarioEpic7ProfileAndScoreContractsDeterministic"
+  ],
+  "FR13": [
+    "TestScenarioEpic7ProfileAndScoreContractsDeterministic"
+  ],
+  "AC10": [
+    "TestEpic9SummaryIntegrationHooksAC10AC11"
+  ],
+  "AC11": [
+    "TestEpic9SummaryIntegrationHooksAC10AC11"
+  ],
+  "AC15": [
+    "TestScenarioEpic7SkillConflictSignals"
+  ],
+  "AC18": [
+    "TestScenarioEpic7PolicyOutcomesAndProofRecords"
+  ],
+  "AC19": [
+    "TestScenarioEpic7ProfileAndScoreContractsDeterministic"
+  ],
+  "AC20": [
+    "TestScenarioEpic7ProfileAndScoreContractsDeterministic"
+  ],
+  "AC21": [
+    "TestEpic9DeterministicShareableReportsAC21",
+    "TestEpic9SummaryIntegrationHooksAC10AC11"
+  ],
+  "AC22": [
+    "TestScenarioEpic10DiscoveryMethodAC22"
+  ],
+  "AC23": [
+    "TestScenarioEpic10MCPGatewayPostureAC23"
+  ],
+  "AC24": [
+    "TestScenarioEpic10A2ADiscoveryAC24"
+  ],
+  "AC25": [
+    "TestScenarioEpic10WebMCPStaticDetectionAC25"
+  ],
+  "FR14": [
+    "TestScenario_AgentRelationshipCorrelation"
+  ],
+  "FR15": [
+    "TestScenario_AgentPolicyOutcomes"
+  ],
+  "AC26": [
+    "TestScenario_AgentRelationshipCorrelation"
+  ],
+  "AC27": [
+    "TestScenario_AgentPolicyOutcomes"
+  ],
+  "FO14-duplicate": [
+    "TestScenarioFirstOfferDuplicatePathFixture"
+  ],
+  "FO14-mixed-governance": [
+    "TestScenarioFirstOfferMixedGovernanceReportUsefulness"
+  ],
+  "FO14-noise-pack": [
+    "TestScenarioFirstOfferNoisePackAssessmentSharpening"
+  ],
+  "FO15-usefulness": [
+    "TestScenarioFirstOfferMixedGovernanceReportUsefulness"
+  ],
+  "BARH-purpose-version-authority": [
+    "TestScenarioBuyerActionRegistryHardening"
+  ],
+  "BARH-mutable-lineage-registry": [
+    "TestScenarioBuyerActionRegistryHardening"
+  ],
+  "BARH-design-partner-redaction": [
+    "TestScenarioBuyerActionRegistryHardening"
+  ],
+  "CES-external-control-reference": [
+    "TestControlEvidenceStateScenario"
+  ],
+  "S2-11-external-evidence-ingest": [
+    "TestControlEvidenceStateScenario",
+    "TestExternalControlEvidenceAcceptance",
+    "TestSprint2SchemaExamplesValidate"
+  ],
+  "S2-12-source-precedence": [
+    "TestSprint2EvidenceDecisionContract",
+    "TestSprint2DocsCLIParity"
+  ],
+  "S2-13-freshness-and-expiry": [
+    "TestSprint2EvidenceDecisionContract",
+    "TestSprint2SchemaExamplesValidate"
+  ],
+  "S2-14-control-declarations": [
+    "TestSprint2SchemaExamplesValidate",
+    "TestSprint2DocsCLIParity"
+  ],
+  "S2-15-contradiction-detection": [
+    "TestSprint2EvidenceDecisionContract",
+    "TestScenarioReportOverclaim"
+  ],
+  "S2-16-accepted-risk-and-suppression": [
+    "TestSprint2SchemaExamplesValidate",
+    "TestSprint2DocsCLIParity"
+  ],
+  "S2-17-branch-and-deployment-constraints": [
+    "TestExternalControlEvidenceAcceptance",
+    "TestSprint2SchemaExamplesValidate"
+  ],
+  "S2-18-closure-guidance": [
+    "TestSprint2SchemaExamplesValidate",
+    "TestDemoActionBOMReadinessSchemasDeclareClosureAndCompletenessSummaryContracts"
+  ],
+  "S2-19-lifecycle-ownership-queue": [
+    "TestSprint2SchemaExamplesValidate",
+    "TestScenarioAgentActionBOMDemoContract"
+  ],
+  "S2-20-evidence-completeness": [
+    "TestSprint2SchemaExamplesValidate",
+    "TestDemoActionBOMReadinessSchemasDeclareClosureAndCompletenessSummaryContracts"
+  ],
+  "W5-overclaim-qa": [
+    "TestScenarioReportOverclaim"
+  ],
+  "W5-primary-workflow-bom": [
+    "TestScenarioWave5FocusedWorkflowBOMUsesPrimaryViewAndExplicitFocus",
+    "TestAgentActionBOMAcceptanceStaticToRuntimeEvidence",
+    "TestWave5AgentActionBOMSchemaDeclaresPrimaryViewContract"
+  ],
+  "W6-enterprise-rollup": [
+    "TestScenarioWave6ExecutiveRollupAndGovernedUsageMetrics"
+  ],
+  "W31-site-assets": [
+    "TestWave31SiteAssetsContracts"
+  ],
+  "W41-precision-calibration": [
+    "TestScenarioWave41PrecisionCalibration",
+    "TestPrecisionCalibrationAcceptance"
+  ],
+  "W42-enterprise-pressure": [
+    "TestScenarioWave42EnterprisePressureContract",
+    "TestScenarioWave42EnterprisePressureHardening",
+    "TestScenarioWave42EnterprisePressureChaos",
+    "TestWave42EnterprisePressureContracts"
+  ],
+  "W4-drift-review": [
+    "TestCompareAddsActionPathDriftCategories",
+    "TestReportFocusPresetFiltersToDriftedPaths",
+    "TestWave4DriftReviewSchemasDeclareCategoryContracts"
+  ],
+  "W2-target-classification": [
+    "TestTargetClassificationScenario"
+  ],
+  "W4-high-stakes-authority": [
+    "TestWave4HighStakesAuthorityScenario"
+  ]
+}

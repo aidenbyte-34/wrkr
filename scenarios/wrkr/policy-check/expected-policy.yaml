@@ -1,0 +1,5 @@
+expected:
+  WRKR-A001: fail
+  WRKR-A002: fail
+  WRKR-A004: pass
+  WRKR-099: fail

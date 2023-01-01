@@ -1,0 +1,55 @@
+# Build outputs
+bin/
+dist/
+coverage/
+
+# OS/editor noise
+.DS_Store
+.vscode/
+.idea/
+
+# Python virtualenvs
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local analysis scratch
+.tmp/
+.wrkr/
+!scenarios/wrkr/extension-detectors/repos/ext-repo/.wrkr/
+!scenarios/wrkr/extension-detectors/repos/ext-repo/.wrkr/detectors/
+!scenarios/wrkr/extension-detectors/repos/ext-repo/.wrkr/detectors/extensions.json
+!scenarios/wrkr/agent-policy-outcomes/repos/policy-agent-app/.wrkr/
+!scenarios/wrkr/agent-policy-outcomes/repos/policy-agent-app/.wrkr/agents/
+!scenarios/wrkr/agent-policy-outcomes/repos/policy-agent-app/.wrkr/agents/custom-agent.yaml
+!scenarios/wrkr/agent-policy-outcomes/repos/policy-agent-app/.wrkr/agents/mcp-client.yaml
+!scenarios/wrkr/agent-relationship-correlation/repos/correlated-agent-app/.wrkr/
+!scenarios/wrkr/agent-relationship-correlation/repos/correlated-agent-app/.wrkr/agents/
+!scenarios/wrkr/agent-relationship-correlation/repos/correlated-agent-app/.wrkr/agents/mcp-client.yaml
+!scenarios/wrkr/approval-gap-modeling/repos/gap-agent-app/.wrkr/
+!scenarios/wrkr/approval-gap-modeling/repos/gap-agent-app/.wrkr/agents/
+!scenarios/wrkr/approval-gap-modeling/repos/gap-agent-app/.wrkr/agents/langchain.json
+!scenarios/wrkr/agent-action-bom-demo/before/repos/demo-app/.wrkr/
+!scenarios/wrkr/agent-action-bom-demo/before/repos/demo-app/.wrkr/provenance/
+!scenarios/wrkr/agent-action-bom-demo/before/repos/demo-app/.wrkr/provenance/source-metadata.json
+!scenarios/wrkr/agent-action-bom-demo/after/repos/demo-app/.wrkr/
+!scenarios/wrkr/agent-action-bom-demo/after/repos/demo-app/.wrkr/provenance/
+!scenarios/wrkr/agent-action-bom-demo/after/repos/demo-app/.wrkr/provenance/source-metadata.json
+!scenarios/wrkr/precision-calibration/repos/approval-sidecar/.wrkr/
+!scenarios/wrkr/precision-calibration/repos/approval-sidecar/.wrkr/provenance/
+!scenarios/wrkr/precision-calibration/repos/approval-sidecar/.wrkr/provenance/external-control-evidence.json
+!testinfra/benchmarks/agents/fixtures/**/.wrkr/
+!testinfra/benchmarks/agents/fixtures/**/.wrkr/**
+*.sarif
+/wrkr
+/wrkr.exe
+
+# Docs site generated artifacts
+docs-site/node_modules/
+docs-site/.next/
+docs-site/out/
+wrkr-out/
+
+# Local planning scratch
+product/PLAN_NEXT.md

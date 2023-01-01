@@ -1,0 +1,748 @@
+{
+  "runtime_evidence": {
+    "matched_records": 6,
+    "unmatched_records": 0,
+    "correlation_count": 1
+  },
+  "summary": {
+    "total_items": 8,
+    "control_first_items": 4,
+    "standing_privilege_items": 3,
+    "static_credential_items": 3,
+    "production_target_items": 5,
+    "lifecycle_queue_items": 6,
+    "approval_evidence_unknown_items": 8,
+    "missing_approval_items": 8,
+    "missing_policy_items": 0,
+    "missing_proof_items": 0,
+    "runtime_proven_items": 1,
+    "unresolved_owner_items": 0,
+    "confirmed_action_path_items": 3,
+    "likely_action_path_items": 3,
+    "semantic_review_candidate_items": 1,
+    "context_only_items": 1,
+    "empty_state_status": "not_eligible",
+    "empty_state_reasons": [
+      "approval_evidence_unknown_paths_present",
+      "confirmed_action_paths_present",
+      "control_first_paths_present",
+      "credential_access_paths_present",
+      "high_review_burden_paths_present",
+      "likely_action_paths_present",
+      "production_target_backed_paths_present",
+      "semantic_review_candidates_present",
+      "standing_privilege_paths_present",
+      "write_capable_paths_present"
+    ],
+    "scan_scope": {
+      "mode": "path",
+      "scope_label": "local repository path",
+      "source_boundary": "local_path",
+      "repo_count": 1,
+      "target_count": 1
+    },
+    "source_privacy": {
+      "retention_mode": "ephemeral",
+      "deployment_mode": "local_only",
+      "materialized_source_retained": false,
+      "raw_source_in_artifacts": false,
+      "serialized_locations": "filesystem",
+      "cleanup_status": "not_applicable"
+    },
+    "operational_exposure": {
+      "grade": "critical",
+      "path_count": 8,
+      "driver": "production_and_credentials",
+      "rationale": [
+        "production_backed_paths=6",
+        "credential_bearing_paths=1",
+        "write_capable_paths=5",
+        "runtime_deployed_paths=3"
+      ]
+    },
+    "governance_readiness": {
+      "grade": "low",
+      "path_count": 8,
+      "driver": "governance_gaps_present",
+      "rationale": [
+        "approval_gaps=8",
+        "missing_owner_paths=0",
+        "policy_gaps=0",
+        "missing_proof_paths=16",
+        "coverage_reduced=false"
+      ]
+    },
+    "evidence_completeness": {
+      "path_count": 8,
+      "average_total_score": 73,
+      "label": "partial_evidence",
+      "axis_scores": [
+        {
+          "axis": "discovery",
+          "score": 81,
+          "reasons": [
+            "action_path_type:plain_source_code",
+            "action_path_type:unknown_executable_path",
+            "confidence_lane:confirmed_action_path",
+            "confidence_lane:context_only",
+            "confidence_lane:likely_action_path",
+            "confidence_lane:semantic_review_candidate"
+          ]
+        },
+        {
+          "axis": "authority",
+          "score": 53,
+          "reasons": [
+            "approval:unknown",
+            "owner:inferred"
+          ]
+        },
+        {
+          "axis": "blast_radius",
+          "score": 73,
+          "reasons": [
+            "credential:inferred",
+            "credential:verified",
+            "target:inferred",
+            "target:unknown",
+            "target:verified"
+          ]
+        },
+        {
+          "axis": "control",
+          "score": 85,
+          "reasons": [
+            "constraint_evidence:missing",
+            "control_resolution:detected_control"
+          ]
+        },
+        {
+          "axis": "runtime_evidence",
+          "score": 43,
+          "reasons": [
+            "runtime:unknown",
+            "runtime:verified",
+            "runtime_absence_status:not_collected"
+          ]
+        },
+        {
+          "axis": "proof",
+          "score": 100,
+          "reasons": [
+            "policy_coverage:matched",
+            "policy_coverage:runtime_proven",
+            "proof:verified"
+          ]
+        }
+      ],
+      "reasons": [
+        "action_path_type:plain_source_code",
+        "action_path_type:unknown_executable_path",
+        "approval:unknown",
+        "approval_evidence:none",
+        "confidence_lane:confirmed_action_path",
+        "confidence_lane:context_only",
+        "confidence_lane:likely_action_path",
+        "confidence_lane:semantic_review_candidate",
+        "constraint_evidence:missing",
+        "control_resolution:detected_control",
+        "credential:inferred",
+        "credential:verified",
+        "owner:inferred",
+        "policy_coverage:matched",
+        "policy_coverage:runtime_proven",
+        "proof:verified",
+        "runtime:unknown",
+        "runtime:verified",
+        "runtime_absence_status:not_collected",
+        "runtime_evidence:none",
+        "target:inferred",
+        "target:unknown",
+        "target:verified"
+      ]
+    },
+    "executive_rollup": {
+      "total_groups": 6,
+      "total_paths": 8,
+      "groups": [
+        {
+          "group_id": "xrg-807baf425c49",
+          "count": 2,
+          "highest_severity": "critical",
+          "highest_priority": "control_first",
+          "closure_recommendation": "remediate standing production deploy paths first",
+          "top_example_refs": [
+            "apc-1ee0525913ac",
+            "apc-6626703372d7"
+          ],
+          "evidence_state_summary": {
+            "verified": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 2,
+            "contradictory": 0
+          },
+          "rationale": [
+            "2 deploy paths grouped by production_impacting and unknown evidence",
+            "closure=remediate repo_cluster=single_repo credential_authority=standing"
+          ],
+          "dimensions": {
+            "action_class": "deploy",
+            "target_class": "production_impacting",
+            "risk_zone": "production_data",
+            "credential_authority": "standing",
+            "production_target": "production_targeted",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "repo_cluster": "single_repo",
+            "detector_confidence": "confirmed_action_path",
+            "contradiction_state": "consistent",
+            "closure_action": "remediate"
+          }
+        },
+        {
+          "group_id": "xrg-413670149336",
+          "count": 1,
+          "highest_severity": "critical",
+          "highest_priority": "review_queue",
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "top_example_refs": [
+            "apc-f721ab3a31a8"
+          ],
+          "evidence_state_summary": {
+            "verified": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 1,
+            "contradictory": 0
+          },
+          "rationale": [
+            "1 deploy paths grouped by production_impacting and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=standing"
+          ],
+          "dimensions": {
+            "action_class": "deploy",
+            "target_class": "production_impacting",
+            "risk_zone": "release",
+            "credential_authority": "standing",
+            "production_target": "production_targeted",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "repo_cluster": "single_repo",
+            "detector_confidence": "confirmed_action_path",
+            "contradiction_state": "consistent",
+            "closure_action": "attach_evidence"
+          }
+        },
+        {
+          "group_id": "xrg-b45caa145891",
+          "count": 2,
+          "highest_severity": "critical",
+          "highest_priority": "control_first",
+          "closure_recommendation": "remediate standing production deploy paths first",
+          "top_example_refs": [
+            "apc-2ae55d8266e8",
+            "apc-b80b0694aa2c"
+          ],
+          "evidence_state_summary": {
+            "verified": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 2,
+            "contradictory": 0
+          },
+          "rationale": [
+            "2 deploy paths grouped by production_impacting and unknown evidence",
+            "closure=remediate repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "dimensions": {
+            "action_class": "deploy",
+            "target_class": "production_impacting",
+            "risk_zone": "production_data",
+            "credential_authority": "unknown",
+            "production_target": "production_targeted",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "repo_cluster": "single_repo",
+            "detector_confidence": "likely_action_path",
+            "contradiction_state": "consistent",
+            "closure_action": "remediate"
+          }
+        },
+        {
+          "group_id": "xrg-72044fd98ef0",
+          "count": 1,
+          "highest_severity": "high",
+          "highest_priority": "review_queue",
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "top_example_refs": [
+            "apc-3f4bc303fa3d"
+          ],
+          "evidence_state_summary": {
+            "verified": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 1,
+            "contradictory": 0
+          },
+          "rationale": [
+            "1 read paths grouped by test_demo_sandbox and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "dimensions": {
+            "action_class": "read",
+            "target_class": "test_demo_sandbox",
+            "risk_zone": "coding_help",
+            "credential_authority": "unknown",
+            "production_target": "non_production_or_unknown",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "repo_cluster": "single_repo",
+            "detector_confidence": "semantic_review_candidate",
+            "contradiction_state": "consistent",
+            "closure_action": "attach_evidence"
+          }
+        },
+        {
+          "group_id": "xrg-4ed90b3e19cb",
+          "count": 1,
+          "highest_severity": "medium",
+          "highest_priority": "review_queue",
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "top_example_refs": [
+            "apc-c7cc3e2b9177"
+          ],
+          "evidence_state_summary": {
+            "verified": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 1,
+            "contradictory": 0
+          },
+          "rationale": [
+            "1 read paths grouped by unknown and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "dimensions": {
+            "action_class": "read",
+            "target_class": "unknown",
+            "risk_zone": "coding_help",
+            "credential_authority": "unknown",
+            "production_target": "non_production_or_unknown",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "repo_cluster": "single_repo",
+            "detector_confidence": "likely_action_path",
+            "contradiction_state": "consistent",
+            "closure_action": "attach_evidence"
+          }
+        },
+        {
+          "group_id": "xrg-94c9513d3ddb",
+          "count": 1,
+          "highest_severity": "low",
+          "highest_priority": "inventory_hygiene",
+          "closure_recommendation": "remediate standing production deploy paths first",
+          "top_example_refs": [
+            "apc-4b1b72ce2c70"
+          ],
+          "evidence_state_summary": {
+            "verified": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 1,
+            "contradictory": 0
+          },
+          "rationale": [
+            "1 deploy paths grouped by production_impacting and unknown evidence",
+            "closure=remediate repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "dimensions": {
+            "action_class": "deploy",
+            "target_class": "production_impacting",
+            "risk_zone": "production_data",
+            "credential_authority": "unknown",
+            "production_target": "production_targeted",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "repo_cluster": "single_repo",
+            "detector_confidence": "context_only",
+            "contradiction_state": "consistent",
+            "closure_action": "remediate"
+          }
+        }
+      ]
+    },
+    "governed_usage_metrics": {
+      "active_monitored_action_paths": 7,
+      "governed_paths": 7,
+      "evidence_packs": 0,
+      "audit_exports": 4,
+      "approval_decisions": 0,
+      "connected_runtimes": 1,
+      "governed_agents_workflows": 8,
+      "verified_control_paths": 8,
+      "unknown_control_paths": 0,
+      "contradictory_paths": 0
+    },
+    "scan_coverage": {
+      "coverage_confidence": "complete",
+      "impact_statement": "Coverage for scanned inputs was complete enough to support scoped negative claims."
+    },
+    "coverage_confidence": "complete",
+    "autonomy_tiers": {
+      "tier_0_safe_metadata": 0,
+      "tier_1_low_risk_internal": 1,
+      "tier_2_app_code_owner_review": 0,
+      "tier_3_sensitive_code_or_infra": 1,
+      "tier_4_prod_privileged_or_customer_impacting": 6
+    },
+    "delegation_readiness": {
+      "safe_to_delegate": 0,
+      "review_required": 5,
+      "approval_required": 0,
+      "proof_required": 0,
+      "ready_for_control": 0,
+      "blocked": 3,
+      "blocked_by_contradiction": 0
+    },
+    "recommended_controls": {
+      "allow": 0,
+      "owner_review": 1,
+      "security_review": 4,
+      "approval_required": 0,
+      "jit_credential_required": 0,
+      "proof_required": 0,
+      "block_standing_credential": 3,
+      "block": 0
+    },
+    "primary_view": {
+      "path_id": "apc-6626703372d7",
+      "selection_reason": "default_top_path",
+      "path_map": {
+        "tool": "wrkr:ci-agent-457b801fb1:local",
+        "repo_pr": "demo-app / pr/108",
+        "workflow": ".github/workflows/release.yml",
+        "credential": "cloud_admin_key source_control source_control_write standing",
+        "action": "credential_access,deploy,execute,read,write",
+        "target": "built_in:deploy_workflow,built_in:kubernetes,built_in:release_automation"
+      },
+      "control_resolution_state": "detected_control",
+      "boundary_label": "approval_capable",
+      "approval_evidence_state": "unknown",
+      "owner_evidence_state": "inferred",
+      "proof_evidence_state": "verified",
+      "runtime_evidence_state": "verified",
+      "target_evidence_state": "inferred",
+      "credential_evidence_state": "verified",
+      "autonomy_tier": "tier_4_prod_privileged_or_customer_impacting",
+      "delegation_readiness_state": "blocked",
+      "recommended_control": "block_standing_credential",
+      "evidence_completeness_label": "strong_evidence",
+      "evidence_completeness_score": 86,
+      "unresolved_evidence": [
+        "approval"
+      ],
+      "today_path": {
+        "label": "today_path",
+        "summary": "Today this path is prod or customer impacting using standing credential with approval evidence not found and path-specific proof verified.",
+        "autonomy_tier": "tier_4_prod_privileged_or_customer_impacting",
+        "delegation_readiness_state": "blocked",
+        "recommended_control": "block_standing_credential",
+        "credential_mode": "standing credential",
+        "approval_evidence_state": "unknown",
+        "proof_evidence_state": "verified",
+        "outcome_evidence_state": "verified",
+        "path_type": "ci_cd_workflow",
+        "target_class": "production_impacting",
+        "reason_codes": [
+          "tier:production_or_customer_impact"
+        ]
+      },
+      "recommended_governed_path": {
+        "label": "recommended_governed_path",
+        "summary": "Recommended governed path uses block standing credential, requires approval evidence, blocking control, and leaves this path blocked.",
+        "autonomy_tier": "tier_4_prod_privileged_or_customer_impacting",
+        "delegation_readiness_state": "blocked",
+        "recommended_control": "block_standing_credential",
+        "credential_mode": "jit or brokered credential",
+        "approval_evidence_state": "unknown",
+        "proof_evidence_state": "verified",
+        "outcome_evidence_state": "verified",
+        "path_type": "ci_cd_workflow",
+        "target_class": "production_impacting",
+        "reason_codes": [
+          "readiness:standing_credential_block",
+          "recommended_control:block_standing_credential"
+        ]
+      },
+      "recommended_action_contract": {
+        "path_summary": "prod or customer impacting path for production_impacting",
+        "allowed_action": "block_standing_credential",
+        "required_authority": "replace standing credential with repo-scoped JIT or brokered authority",
+        "required_review": "review per existing local governance policy",
+        "required_approval": "record explicit owner approval with scope and expiry",
+        "required_proof": "keep path-specific proof linked as the path evolves",
+        "allowed_autonomy_tier": "tier_4_prod_privileged_or_customer_impacting",
+        "validation_step": "replace standing credential, attach proof, and rerun the scan",
+        "default_posture": "block until contradictory or broad authority evidence is resolved",
+        "delegation_readiness_state": "blocked",
+        "approval_evidence_state": "unknown",
+        "owner_evidence_state": "inferred",
+        "proof_evidence_state": "verified",
+        "outcome_evidence_state": "verified",
+        "contract_readiness_state": "needs_owner",
+        "report_only": true,
+        "reason_codes": [
+          "readiness:standing_credential_block"
+        ]
+      },
+      "workflow_chain_refs": [
+        "wch-146c2cc420ac"
+      ],
+      "graph_refs": {
+        "node_ids": [
+          "cpg-node-0f2c70a39d15",
+          "cpg-node-1373eced3e8b",
+          "cpg-node-153e5ab590b4",
+          "cpg-node-16fddc3cd0be",
+          "cpg-node-1cd71df941ea",
+          "cpg-node-1d44b672db6d",
+          "cpg-node-225b6219adab",
+          "cpg-node-31f881b995a0",
+          "cpg-node-3211c2b0deb6",
+          "cpg-node-376ff7baa0bb",
+          "cpg-node-4323f69f749c",
+          "cpg-node-472d4c0c239c",
+          "cpg-node-5f9941dff849",
+          "cpg-node-6be0e64f3b3f",
+          "cpg-node-6fe78089627d",
+          "cpg-node-70ed82e25794",
+          "cpg-node-7c899f102c89",
+          "cpg-node-7dcffb01cba7",
+          "cpg-node-870a21134661",
+          "cpg-node-8e47f7bcae23",
+          "cpg-node-91eb5df3008e",
+          "cpg-node-9308e54a4399",
+          "cpg-node-9a3f3cabac0e",
+          "cpg-node-9dbc4994d42f",
+          "cpg-node-9edd22d899f2",
+          "cpg-node-a07da3490612",
+          "cpg-node-a183a128cf9a",
+          "cpg-node-aaeaca867356",
+          "cpg-node-abe2a69ed1d7",
+          "cpg-node-afc23e226445",
+          "cpg-node-c18efbef5f60",
+          "cpg-node-c449cc551a8b",
+          "cpg-node-c7c66feef476",
+          "cpg-node-cba5b5a798d9",
+          "cpg-node-cf506c798625",
+          "cpg-node-dad723812b3f",
+          "cpg-node-e2f19f4b2030",
+          "cpg-node-e43f00a46ef1",
+          "cpg-node-ec7674322504",
+          "cpg-node-f23ef7fe09d8"
+        ],
+        "edge_ids": [
+          "cpg-edge-034b018bf6dd",
+          "cpg-edge-0589ce7fc5fe",
+          "cpg-edge-08e5396d30e4",
+          "cpg-edge-09b535f4fe0d",
+          "cpg-edge-0fab2c809238",
+          "cpg-edge-14f8dae8bde8",
+          "cpg-edge-17c7c3ae7157",
+          "cpg-edge-220c8e5d0fb5",
+          "cpg-edge-2d6af6bfaac1",
+          "cpg-edge-32f17226b945",
+          "cpg-edge-409175bbd7fa",
+          "cpg-edge-469be1ac73da",
+          "cpg-edge-49cd6f61c74b",
+          "cpg-edge-4b7340e670dc",
+          "cpg-edge-5c86e0a5f778",
+          "cpg-edge-64976a2763f2",
+          "cpg-edge-6987d7156276",
+          "cpg-edge-72cbacf0463f",
+          "cpg-edge-786328232462",
+          "cpg-edge-7c6b05ba0442",
+          "cpg-edge-8709d650e87f",
+          "cpg-edge-8731a417b5f5",
+          "cpg-edge-8b6a3e3ea6c9",
+          "cpg-edge-927ff7d67152",
+          "cpg-edge-93c5f385c821",
+          "cpg-edge-a0623ae770ec",
+          "cpg-edge-adf2152a41a3",
+          "cpg-edge-c8398ff6e287",
+          "cpg-edge-cc2f41cb8c18",
+          "cpg-edge-da4981793b95",
+          "cpg-edge-da7347b81f82",
+          "cpg-edge-dbdf491d04e0",
+          "cpg-edge-dd2df9a6631b",
+          "cpg-edge-de2a45b70314",
+          "cpg-edge-df44b28aad0f",
+          "cpg-edge-e2c624d1b2d7",
+          "cpg-edge-e75c44fca89c",
+          "cpg-edge-f54c57b637fb",
+          "cpg-edge-fcba3932d800",
+          "cpg-edge-fdd31f249791"
+        ]
+      },
+      "proof_refs": [
+        "path:apc-6626703372d7"
+      ],
+      "appendix_refs": [
+        "bom_items",
+        "detector_diagnostics",
+        "graph_refs",
+        "proof_refs",
+        "scan_quality",
+        "workflow_chains"
+      ]
+    }
+  },
+  "top_item": {
+    "path_id": "apc-6626703372d7",
+    "tool_type": "ci_agent",
+    "control_state": "block_recommended",
+    "risk_zone": "production_data",
+    "review_burden": "critical",
+    "proof_coverage": "missing",
+    "policy_status": "runtime_proven",
+    "runtime_evidence_status": "matched",
+    "introduced_by": {
+      "source": "source_metadata",
+      "confidence": "high",
+      "reference": "pr/108",
+      "pr_number": 108,
+      "commit_sha": "deadbeef108",
+      "author": "demo-bot",
+      "timestamp": "2026-05-08T12:00:00Z",
+      "changed_file": ".github/workflows/release.yml",
+      "provider_url": "https://github.example.com/acme/demo-app/pull/108",
+      "provenance": {
+        "kind": "pull_request",
+        "reference": "pr/108",
+        "number": 108,
+        "provider_url": "https://github.example.com/acme/demo-app/pull/108",
+        "head_sha": "deadbeef108",
+        "author": "demo-bot",
+        "updated_at": "2026-05-08T12:00:00Z",
+        "changed_files": [
+          ".agents/skills/release/SKILL.md",
+          ".github/workflows/release.yml",
+          ".mcp.json",
+          "AGENTS.md"
+        ],
+        "conflict_state": "partial",
+        "missing_evidence": [
+          "approvals_missing",
+          "branch_protection_missing",
+          "checks_missing",
+          "deployments_missing",
+          "environment_gates_missing",
+          "reviewers_missing"
+        ]
+      }
+    },
+    "gait_coverage": {
+      "policy_decision": {
+        "status": "present",
+        "reasons": [
+          "runtime_evidence_present:policy_decision"
+        ],
+        "evidence_refs": [
+          "demo-app:action_outcome:2026-04-29T19:41:50Z",
+          "demo-app:approval:2026-04-29T19:41:00Z",
+          "demo-app:freeze_window:2026-04-29T19:41:30Z",
+          "demo-app:kill_switch:2026-04-29T19:41:45Z",
+          "demo-app:policy_decision:2026-04-29T19:40:00Z",
+          "demo-app:proof_verification:2026-04-29T19:42:00Z"
+        ]
+      },
+      "approval": {
+        "status": "present",
+        "reasons": [
+          "runtime_evidence_present:approval"
+        ],
+        "evidence_refs": [
+          "demo-app:action_outcome:2026-04-29T19:41:50Z",
+          "demo-app:approval:2026-04-29T19:41:00Z",
+          "demo-app:freeze_window:2026-04-29T19:41:30Z",
+          "demo-app:kill_switch:2026-04-29T19:41:45Z",
+          "demo-app:policy_decision:2026-04-29T19:40:00Z",
+          "demo-app:proof_verification:2026-04-29T19:42:00Z"
+        ]
+      },
+      "jit_credential": {
+        "status": "not_applicable",
+        "reasons": [
+          "not_applicable:jit_credential",
+          "runtime_absence_status:not_applicable"
+        ]
+      },
+      "freeze_window": {
+        "status": "present",
+        "reasons": [
+          "runtime_evidence_present:freeze_window"
+        ],
+        "evidence_refs": [
+          "demo-app:action_outcome:2026-04-29T19:41:50Z",
+          "demo-app:approval:2026-04-29T19:41:00Z",
+          "demo-app:freeze_window:2026-04-29T19:41:30Z",
+          "demo-app:kill_switch:2026-04-29T19:41:45Z",
+          "demo-app:policy_decision:2026-04-29T19:40:00Z",
+          "demo-app:proof_verification:2026-04-29T19:42:00Z"
+        ]
+      },
+      "kill_switch": {
+        "status": "present",
+        "reasons": [
+          "runtime_evidence_present:kill_switch"
+        ],
+        "evidence_refs": [
+          "demo-app:action_outcome:2026-04-29T19:41:50Z",
+          "demo-app:approval:2026-04-29T19:41:00Z",
+          "demo-app:freeze_window:2026-04-29T19:41:30Z",
+          "demo-app:kill_switch:2026-04-29T19:41:45Z",
+          "demo-app:policy_decision:2026-04-29T19:40:00Z",
+          "demo-app:proof_verification:2026-04-29T19:42:00Z"
+        ]
+      },
+      "action_outcome": {
+        "status": "present",
+        "reasons": [
+          "runtime_evidence_present:action_outcome"
+        ],
+        "evidence_refs": [
+          "demo-app:action_outcome:2026-04-29T19:41:50Z",
+          "demo-app:approval:2026-04-29T19:41:00Z",
+          "demo-app:freeze_window:2026-04-29T19:41:30Z",
+          "demo-app:kill_switch:2026-04-29T19:41:45Z",
+          "demo-app:policy_decision:2026-04-29T19:40:00Z",
+          "demo-app:proof_verification:2026-04-29T19:42:00Z"
+        ]
+      },
+      "proof_verification": {
+        "status": "present",
+        "reasons": [
+          "runtime_evidence_present:proof_verification"
+        ],
+        "evidence_refs": [
+          "demo-app:action_outcome:2026-04-29T19:41:50Z",
+          "demo-app:approval:2026-04-29T19:41:00Z",
+          "demo-app:freeze_window:2026-04-29T19:41:30Z",
+          "demo-app:kill_switch:2026-04-29T19:41:45Z",
+          "demo-app:policy_decision:2026-04-29T19:40:00Z",
+          "demo-app:proof_verification:2026-04-29T19:42:00Z"
+        ]
+      }
+    },
+    "runtime_evidence_classes": [
+      "action_outcome",
+      "approval",
+      "freeze_window",
+      "kill_switch",
+      "policy_decision",
+      "proof_verification"
+    ]
+  }
+}

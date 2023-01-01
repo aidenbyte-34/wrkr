@@ -1,0 +1,59 @@
+{
+  "schema_version": "v1",
+  "generator_version": "1",
+  "scenario_path": "scenarios/wrkr/scan-mixed-org/repos",
+  "files": [
+    {
+      "path": "architecture-boundary.json",
+      "description": "Architecture boundary page data derived from source, detection, aggregation, and proof summaries.",
+      "share_profile": "customer-redacted",
+      "template": "ciso",
+      "sha256": "sha256:6e1e7a6b6c3717f8d0b0ea5ad597360e389516b1f0fdc2af810ac19220c88218"
+    },
+    {
+      "path": "interactive-lab-data.json",
+      "description": "Interactive lab summary data projected from deterministic report and evidence outputs.",
+      "share_profile": "customer-redacted",
+      "template": "ciso",
+      "sha256": "sha256:c1b0d4bf141a38a9304c0bac11a3573b4c0aa8f7dda1d53eda3c0dc29def203d"
+    },
+    {
+      "path": "local-private-posture.md",
+      "description": "Local/private posture explanation projected from evidence deployment-mode and source-privacy metadata.",
+      "sha256": "sha256:dde97909db46068cffa1f3fa705d6e1e8501d275f513f2f4c4ac04104b89989b"
+    },
+    {
+      "path": "sample-agent-action-bom.json",
+      "description": "Customer-redacted Agent Action BOM sample derived from the multi-repo scan fixture.",
+      "share_profile": "customer-redacted",
+      "template": "agent-action-bom",
+      "sha256": "sha256:76b2defb718a901055ff0300440b387713380b8ad502cafd6fe1086309b02d6a"
+    },
+    {
+      "path": "sample-control-path-graph.json",
+      "description": "Customer-redacted Control Path Graph sample for website graph rendering and demos.",
+      "share_profile": "customer-redacted",
+      "template": "ciso",
+      "sha256": "sha256:2252f9d99620ea06294d2585feb20ce486ab082f6468939317a10111dd5da191"
+    },
+    {
+      "path": "sample-redacted-report.md",
+      "description": "Customer-redacted executive markdown report suitable for public-facing demos.",
+      "share_profile": "customer-redacted",
+      "template": "ciso",
+      "sha256": "sha256:2e248026e35e6c4e97277ff73f52ef03f8af223c795d4ae6bc7cd887cc331940"
+    }
+  ],
+  "commands": [
+    "wrkr scan --path scenarios/wrkr/scan-mixed-org/repos --state ./.tmp/site-assets-state.json --quiet --json",
+    "wrkr report --state ./.tmp/site-assets-state.json --template agent-action-bom --share-profile customer-redacted --json",
+    "wrkr report --state ./.tmp/site-assets-state.json --template ciso --share-profile customer-redacted --evidence-json --evidence-json-path ./.tmp/site-assets-public-evidence.json --json",
+    "wrkr report --state ./.tmp/site-assets-state.json --template ciso --share-profile customer-redacted --md --md-path ./.tmp/site-assets-redacted.md --json",
+    "wrkr evidence --frameworks eu-ai-act,soc2 --state ./.tmp/site-assets-state.json --output ./.tmp/site-assets-evidence --json"
+  ],
+  "notes": [
+    "These assets are generated from fake multi-repo fixture data only.",
+    "Do not hand-edit generated files; regenerate them from the commands above.",
+    "Published outputs must stay free of raw owner handles, proof refs, graph refs, secret-like strings, and machine-local filesystem paths."
+  ]
+}

@@ -1,0 +1,934 @@
+{
+  "bom_id": "bom-8fa3766f0292",
+  "items": [
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_3_sensitive_code_or_infra",
+      "confidence_lane": "semantic_review_candidate",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-04aa468de0c3",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-0408789c39ea",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-b83c2ddb3d58",
+      "risk_zone": "coding_help",
+      "runtime_evidence_state": "unknown",
+      "target_class": "developer_productivity"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_3_sensitive_code_or_infra",
+      "confidence_lane": "likely_action_path",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-c77f060151a0",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-0b436f72518b",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-53fcadb85797",
+      "risk_zone": "external_egress",
+      "runtime_evidence_state": "unknown",
+      "target_class": "developer_productivity"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_2_app_code_owner_review",
+      "confidence_lane": "semantic_review_candidate",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-405ea50668d9",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-25c6ee3ab5f4",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-87ca60151b5c",
+      "risk_zone": "coding_help",
+      "runtime_evidence_state": "unknown",
+      "target_class": "developer_productivity"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_3_sensitive_code_or_infra",
+      "confidence_lane": "likely_action_path",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-9d4549078c56",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-2e872a21952c",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-c180ef6858ea",
+      "risk_zone": "external_egress",
+      "runtime_evidence_state": "unknown",
+      "target_class": "developer_productivity"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_3_sensitive_code_or_infra",
+      "confidence_lane": "semantic_review_candidate",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-825ca683e639",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-347817d9abd5",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-7ea4aec7d1cf",
+      "risk_zone": "coding_help",
+      "runtime_evidence_state": "unknown",
+      "target_class": "test_demo_sandbox"
+    },
+    {
+      "action_path_type": "ci_cd_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_4_prod_privileged_or_customer_impacting",
+      "confidence_lane": "confirmed_action_path",
+      "control_resolution_state": "detected_control",
+      "control_state": "block_recommended",
+      "delegation_readiness_state": "blocked",
+      "evidence_strength": null,
+      "location": "loc-676e944d36c8",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-3d4294dea973",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-7c4c1d532644",
+      "risk_zone": "credential_bearing",
+      "runtime_evidence_state": "unknown",
+      "target_class": "production_impacting"
+    },
+    {
+      "action_path_type": "unknown_executable_path",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_0_safe_metadata",
+      "confidence_lane": "context_only",
+      "control_resolution_state": "detected_control",
+      "control_state": "inventory_only",
+      "delegation_readiness_state": "safe_to_delegate",
+      "evidence_strength": null,
+      "location": "loc-e41325a15b6f",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-4579b70a194e",
+      "proof_evidence_state": "unknown",
+      "queue": "inventory_hygiene",
+      "recommended_action": null,
+      "repo": "repo-61a950e23922",
+      "risk_zone": "coding_help",
+      "runtime_evidence_state": "unknown",
+      "target_class": "unknown"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_3_sensitive_code_or_infra",
+      "confidence_lane": "likely_action_path",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-08d036f12cef",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-50f94ba2f47d",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-61dbf96286b9",
+      "risk_zone": "external_egress",
+      "runtime_evidence_state": "unknown",
+      "target_class": "developer_productivity"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_2_app_code_owner_review",
+      "confidence_lane": "likely_action_path",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-ac18aa09125a",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-5532c97b62fe",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-f2bc88883e41",
+      "risk_zone": "coding_help",
+      "runtime_evidence_state": "unknown",
+      "target_class": "developer_productivity"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_2_app_code_owner_review",
+      "confidence_lane": "likely_action_path",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-ac18aa09125a",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-5532c97b62fe",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-f2bc88883e41",
+      "risk_zone": "coding_help",
+      "runtime_evidence_state": "unknown",
+      "target_class": "developer_productivity"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_3_sensitive_code_or_infra",
+      "confidence_lane": "likely_action_path",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-118fce62f9cc",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-6feb19d82180",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-29286ffe085d",
+      "risk_zone": "external_egress",
+      "runtime_evidence_state": "unknown",
+      "target_class": "developer_productivity"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_3_sensitive_code_or_infra",
+      "confidence_lane": "semantic_review_candidate",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-91e8a837484a",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-86a567d8ff5e",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-7acadc3d6bd6",
+      "risk_zone": "coding_help",
+      "runtime_evidence_state": "unknown",
+      "target_class": "test_demo_sandbox"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_3_sensitive_code_or_infra",
+      "confidence_lane": "likely_action_path",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-64cf7f86a9cb",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-9f799d7fdd64",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-10e7a284861e",
+      "risk_zone": "external_egress",
+      "runtime_evidence_state": "unknown",
+      "target_class": "developer_productivity"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_3_sensitive_code_or_infra",
+      "confidence_lane": "context_only",
+      "control_resolution_state": "detected_control",
+      "control_state": "inventory_only",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-108a944ee5c4",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-a0f84f4a31ce",
+      "proof_evidence_state": "unknown",
+      "queue": "inventory_hygiene",
+      "recommended_action": null,
+      "repo": "repo-1c91e5134cd9",
+      "risk_zone": "coding_help",
+      "runtime_evidence_state": "unknown",
+      "target_class": "test_demo_sandbox"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_3_sensitive_code_or_infra",
+      "confidence_lane": "context_only",
+      "control_resolution_state": "detected_control",
+      "control_state": "inventory_only",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-9819e1be711b",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-a67afbe3e0d4",
+      "proof_evidence_state": "unknown",
+      "queue": "inventory_hygiene",
+      "recommended_action": null,
+      "repo": "repo-0272976aa4ea",
+      "risk_zone": "repo_write",
+      "runtime_evidence_state": "unknown",
+      "target_class": "test_demo_sandbox"
+    },
+    {
+      "action_path_type": "plain_source_code",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_1_low_risk_internal",
+      "confidence_lane": "likely_action_path",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-79cad9db73af",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-ac130052c789",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-00a53435f2ec",
+      "risk_zone": "coding_help",
+      "runtime_evidence_state": "unknown",
+      "target_class": "unknown"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_3_sensitive_code_or_infra",
+      "confidence_lane": "likely_action_path",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-346aacff1d0d",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-b539539fde6f",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-2c7bf9849b17",
+      "risk_zone": "external_egress",
+      "runtime_evidence_state": "unknown",
+      "target_class": "developer_productivity"
+    },
+    {
+      "action_path_type": "unknown_executable_path",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_1_low_risk_internal",
+      "confidence_lane": "likely_action_path",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-d063057b8bf7",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-bf95ca34171f",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-8460713caad0",
+      "risk_zone": "coding_help",
+      "runtime_evidence_state": "unknown",
+      "target_class": "unknown"
+    },
+    {
+      "action_path_type": "ai_assisted_workflow",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_0_safe_metadata",
+      "confidence_lane": "semantic_review_candidate",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "safe_to_delegate",
+      "evidence_strength": null,
+      "location": "loc-3dec28ca8b24",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-d2f2834909d1",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-8907eb4cc3f4",
+      "risk_zone": "coding_help",
+      "runtime_evidence_state": "unknown",
+      "target_class": "test_demo_sandbox"
+    },
+    {
+      "action_path_type": "plain_source_code",
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_3_sensitive_code_or_infra",
+      "confidence_lane": "likely_action_path",
+      "control_resolution_state": "detected_control",
+      "control_state": "approval_required",
+      "delegation_readiness_state": "review_required",
+      "evidence_strength": null,
+      "location": "loc-9ebda6fde6e7",
+      "owner_evidence_state": "inferred",
+      "path_id": "path-d7eca33d1d72",
+      "proof_evidence_state": "unknown",
+      "queue": "control_first",
+      "recommended_action": null,
+      "repo": "repo-609587f1c6d2",
+      "risk_zone": "external_egress",
+      "runtime_evidence_state": "unknown",
+      "target_class": "unknown"
+    }
+  ],
+  "schema_version": "v1",
+  "summary": {
+    "control_first_items": 0,
+    "coverage_confidence": "complete",
+    "delegation_readiness": {
+      "approval_required": 0,
+      "blocked": 1,
+      "blocked_by_contradiction": 0,
+      "proof_required": 0,
+      "ready_for_control": 0,
+      "review_required": 17,
+      "safe_to_delegate": 2
+    },
+    "executive_rollup": {
+      "groups": [
+        {
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "count": 1,
+          "dimensions": {
+            "action_class": "credential_access",
+            "closure_action": "attach_evidence",
+            "contradiction_state": "consistent",
+            "credential_authority": "standing",
+            "detector_confidence": "confirmed_action_path",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "production_target": "production_targeted",
+            "repo_cluster": "single_repo",
+            "risk_zone": "credential_bearing",
+            "target_class": "production_impacting"
+          },
+          "evidence_state_summary": {
+            "contradictory": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 1,
+            "verified": 0
+          },
+          "group_id": "xrg-ef3bf0cab866",
+          "highest_priority": "review_queue",
+          "highest_severity": "critical",
+          "rationale": [
+            "1 credential_access paths grouped by production_impacting and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=standing"
+          ],
+          "top_example_refs": [
+            "path-3d4294dea973"
+          ]
+        },
+        {
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "count": 4,
+          "dimensions": {
+            "action_class": "egress",
+            "closure_action": "attach_evidence",
+            "contradiction_state": "consistent",
+            "credential_authority": "unknown",
+            "detector_confidence": "likely_action_path",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "production_target": "non_production_or_unknown",
+            "repo_cluster": "single_repo",
+            "risk_zone": "external_egress",
+            "target_class": "developer_productivity"
+          },
+          "evidence_state_summary": {
+            "contradictory": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 4,
+            "verified": 0
+          },
+          "group_id": "xrg-ca230a7008b5",
+          "highest_priority": "review_queue",
+          "highest_severity": "high",
+          "rationale": [
+            "4 egress paths grouped by developer_productivity and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "top_example_refs": [
+            "path-9f799d7fdd64",
+            "path-6feb19d82180",
+            "path-b539539fde6f"
+          ]
+        },
+        {
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "count": 3,
+          "dimensions": {
+            "action_class": "read",
+            "closure_action": "attach_evidence",
+            "contradiction_state": "consistent",
+            "credential_authority": "unknown",
+            "detector_confidence": "semantic_review_candidate",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "production_target": "non_production_or_unknown",
+            "repo_cluster": "single_repo",
+            "risk_zone": "coding_help",
+            "target_class": "test_demo_sandbox"
+          },
+          "evidence_state_summary": {
+            "contradictory": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 3,
+            "verified": 0
+          },
+          "group_id": "xrg-72044fd98ef0",
+          "highest_priority": "review_queue",
+          "highest_severity": "high",
+          "rationale": [
+            "3 read paths grouped by test_demo_sandbox and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "top_example_refs": [
+            "path-347817d9abd5",
+            "path-86a567d8ff5e",
+            "path-d2f2834909d1"
+          ]
+        },
+        {
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "count": 2,
+          "dimensions": {
+            "action_class": "read",
+            "closure_action": "attach_evidence",
+            "contradiction_state": "consistent",
+            "credential_authority": "unknown",
+            "detector_confidence": "semantic_review_candidate",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "production_target": "non_production_or_unknown",
+            "repo_cluster": "single_repo",
+            "risk_zone": "coding_help",
+            "target_class": "developer_productivity"
+          },
+          "evidence_state_summary": {
+            "contradictory": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 2,
+            "verified": 0
+          },
+          "group_id": "xrg-0c18386d7513",
+          "highest_priority": "review_queue",
+          "highest_severity": "high",
+          "rationale": [
+            "2 read paths grouped by developer_productivity and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "top_example_refs": [
+            "path-25c6ee3ab5f4",
+            "path-0408789c39ea"
+          ]
+        },
+        {
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "count": 2,
+          "dimensions": {
+            "action_class": "read",
+            "closure_action": "attach_evidence",
+            "contradiction_state": "consistent",
+            "credential_authority": "unknown",
+            "detector_confidence": "likely_action_path",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "production_target": "non_production_or_unknown",
+            "repo_cluster": "single_repo",
+            "risk_zone": "coding_help",
+            "target_class": "unknown"
+          },
+          "evidence_state_summary": {
+            "contradictory": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 2,
+            "verified": 0
+          },
+          "group_id": "xrg-4ed90b3e19cb",
+          "highest_priority": "review_queue",
+          "highest_severity": "high",
+          "rationale": [
+            "2 read paths grouped by unknown and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "top_example_refs": [
+            "path-ac130052c789",
+            "path-bf95ca34171f"
+          ]
+        },
+        {
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "count": 2,
+          "dimensions": {
+            "action_class": "write",
+            "closure_action": "attach_evidence",
+            "contradiction_state": "consistent",
+            "credential_authority": "unknown",
+            "detector_confidence": "likely_action_path",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "production_target": "non_production_or_unknown",
+            "repo_cluster": "single_repo",
+            "risk_zone": "external_egress",
+            "target_class": "developer_productivity"
+          },
+          "evidence_state_summary": {
+            "contradictory": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 2,
+            "verified": 0
+          },
+          "group_id": "xrg-d1fc21252ebb",
+          "highest_priority": "review_queue",
+          "highest_severity": "high",
+          "rationale": [
+            "2 write paths grouped by developer_productivity and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "top_example_refs": [
+            "path-0b436f72518b",
+            "path-2e872a21952c"
+          ]
+        },
+        {
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "count": 1,
+          "dimensions": {
+            "action_class": "read",
+            "closure_action": "attach_evidence",
+            "contradiction_state": "consistent",
+            "credential_authority": "unknown",
+            "detector_confidence": "likely_action_path",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "production_target": "non_production_or_unknown",
+            "repo_cluster": "single_repo",
+            "risk_zone": "coding_help",
+            "target_class": "developer_productivity"
+          },
+          "evidence_state_summary": {
+            "contradictory": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 1,
+            "verified": 0
+          },
+          "group_id": "xrg-343a544f0af3",
+          "highest_priority": "review_queue",
+          "highest_severity": "high",
+          "rationale": [
+            "1 read paths grouped by developer_productivity and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "top_example_refs": [
+            "path-5532c97b62fe"
+          ]
+        },
+        {
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "count": 1,
+          "dimensions": {
+            "action_class": "execute",
+            "closure_action": "attach_evidence",
+            "contradiction_state": "consistent",
+            "credential_authority": "unknown",
+            "detector_confidence": "likely_action_path",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "production_target": "non_production_or_unknown",
+            "repo_cluster": "single_repo",
+            "risk_zone": "coding_help",
+            "target_class": "developer_productivity"
+          },
+          "evidence_state_summary": {
+            "contradictory": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 1,
+            "verified": 0
+          },
+          "group_id": "xrg-9082d90b7239",
+          "highest_priority": "review_queue",
+          "highest_severity": "high",
+          "rationale": [
+            "1 execute paths grouped by developer_productivity and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "top_example_refs": [
+            "path-5532c97b62fe"
+          ]
+        },
+        {
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "count": 1,
+          "dimensions": {
+            "action_class": "egress",
+            "closure_action": "attach_evidence",
+            "contradiction_state": "consistent",
+            "credential_authority": "unknown",
+            "detector_confidence": "likely_action_path",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "production_target": "non_production_or_unknown",
+            "repo_cluster": "single_repo",
+            "risk_zone": "external_egress",
+            "target_class": "unknown"
+          },
+          "evidence_state_summary": {
+            "contradictory": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 1,
+            "verified": 0
+          },
+          "group_id": "xrg-b4eb30e04fc1",
+          "highest_priority": "review_queue",
+          "highest_severity": "high",
+          "rationale": [
+            "1 egress paths grouped by unknown and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "top_example_refs": [
+            "path-d7eca33d1d72"
+          ]
+        },
+        {
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "count": 1,
+          "dimensions": {
+            "action_class": "read",
+            "closure_action": "attach_evidence",
+            "contradiction_state": "consistent",
+            "credential_authority": "unknown",
+            "detector_confidence": "context_only",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "production_target": "non_production_or_unknown",
+            "repo_cluster": "single_repo",
+            "risk_zone": "coding_help",
+            "target_class": "test_demo_sandbox"
+          },
+          "evidence_state_summary": {
+            "contradictory": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 1,
+            "verified": 0
+          },
+          "group_id": "xrg-b339af3f7b36",
+          "highest_priority": "inventory_hygiene",
+          "highest_severity": "low",
+          "rationale": [
+            "1 read paths grouped by test_demo_sandbox and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "top_example_refs": [
+            "path-a0f84f4a31ce"
+          ]
+        },
+        {
+          "closure_recommendation": "attach missing approval, proof, or runtime evidence before promotion",
+          "count": 1,
+          "dimensions": {
+            "action_class": "read",
+            "closure_action": "attach_evidence",
+            "contradiction_state": "consistent",
+            "credential_authority": "unknown",
+            "detector_confidence": "context_only",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "production_target": "non_production_or_unknown",
+            "repo_cluster": "single_repo",
+            "risk_zone": "coding_help",
+            "target_class": "unknown"
+          },
+          "evidence_state_summary": {
+            "contradictory": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 1,
+            "verified": 0
+          },
+          "group_id": "xrg-c3730c7e7271",
+          "highest_priority": "inventory_hygiene",
+          "highest_severity": "low",
+          "rationale": [
+            "1 read paths grouped by unknown and unknown evidence",
+            "closure=attach_evidence repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "top_example_refs": [
+            "path-4579b70a194e"
+          ]
+        },
+        {
+          "closure_recommendation": "remediate standing production deploy paths first",
+          "count": 1,
+          "dimensions": {
+            "action_class": "write",
+            "closure_action": "remediate",
+            "contradiction_state": "consistent",
+            "credential_authority": "unknown",
+            "detector_confidence": "context_only",
+            "evidence_state": "unknown",
+            "owner_state": "inferred",
+            "production_target": "non_production_or_unknown",
+            "repo_cluster": "single_repo",
+            "risk_zone": "repo_write",
+            "target_class": "test_demo_sandbox"
+          },
+          "evidence_state_summary": {
+            "contradictory": 0,
+            "declared": 0,
+            "inferred": 0,
+            "unknown": 1,
+            "verified": 0
+          },
+          "group_id": "xrg-c6684b5fc5ea",
+          "highest_priority": "inventory_hygiene",
+          "highest_severity": "low",
+          "rationale": [
+            "1 write paths grouped by test_demo_sandbox and unknown evidence",
+            "closure=remediate repo_cluster=single_repo credential_authority=unknown"
+          ],
+          "top_example_refs": [
+            "path-a67afbe3e0d4"
+          ]
+        }
+      ],
+      "total_groups": 12,
+      "total_paths": 20
+    },
+    "governed_usage_metrics": {
+      "active_monitored_action_paths": 17,
+      "approval_decisions": 0,
+      "audit_exports": 4,
+      "connected_runtimes": 0,
+      "contradictory_paths": 0,
+      "evidence_packs": 0,
+      "governed_agents_workflows": 20,
+      "governed_paths": 17,
+      "unknown_control_paths": 0,
+      "verified_control_paths": 20
+    },
+    "primary_view": {
+      "approval_evidence_state": "unknown",
+      "autonomy_tier": "tier_4_prod_privileged_or_customer_impacting",
+      "boundary_label": "report_only",
+      "control_resolution_state": "detected_control",
+      "credential_evidence_state": "verified",
+      "delegation_readiness_state": "blocked",
+      "evidence_completeness_label": "partial_evidence",
+      "evidence_completeness_score": 60,
+      "owner_evidence_state": "inferred",
+      "path_id": "path-3d4294dea973",
+      "proof_evidence_state": "unknown",
+      "recommended_action_contract": {
+        "allowed_action": "block_standing_credential",
+        "allowed_autonomy_tier": "tier_4_prod_privileged_or_customer_impacting",
+        "approval_evidence_state": "unknown",
+        "contract_readiness_state": "needs_owner",
+        "default_posture": "block until contradictory or broad authority evidence is resolved",
+        "delegation_readiness_state": "blocked",
+        "outcome_evidence_state": "unknown",
+        "owner_evidence_state": "inferred",
+        "path_summary": "prod or customer impacting path for production_impacting",
+        "proof_evidence_state": "unknown",
+        "reason_codes": [
+          "readiness:standing_credential_block"
+        ],
+        "report_only": true,
+        "required_approval": "record explicit owner approval with scope and expiry",
+        "required_authority": "replace standing credential with repo-scoped JIT or brokered authority",
+        "required_proof": "attach path-specific proof and runtime or policy evidence",
+        "required_review": "review per existing local governance policy",
+        "validation_step": "replace standing credential, attach proof, and rerun the scan"
+      },
+      "recommended_control": "block_standing_credential",
+      "recommended_governed_path": {
+        "approval_evidence_state": "unknown",
+        "autonomy_tier": "tier_4_prod_privileged_or_customer_impacting",
+        "credential_mode": "jit or brokered credential",
+        "delegation_readiness_state": "blocked",
+        "label": "recommended_governed_path",
+        "outcome_evidence_state": "unknown",
+        "path_type": "ci_cd_workflow",
+        "proof_evidence_state": "unknown",
+        "reason_codes": [
+          "readiness:standing_credential_block",
+          "recommended_control:block_standing_credential"
+        ],
+        "recommended_control": "block_standing_credential",
+        "summary": "Recommended governed path uses block standing credential, requires approval evidence, blocking control, proof evidence, and leaves this path blocked.",
+        "target_class": "production_impacting"
+      },
+      "runtime_evidence_state": "unknown",
+      "selection_reason": "default_top_path",
+      "target_evidence_state": "unknown",
+      "today_path": {
+        "approval_evidence_state": "unknown",
+        "autonomy_tier": "tier_4_prod_privileged_or_customer_impacting",
+        "credential_mode": "standing credential",
+        "delegation_readiness_state": "blocked",
+        "label": "today_path",
+        "outcome_evidence_state": "unknown",
+        "path_type": "ci_cd_workflow",
+        "proof_evidence_state": "unknown",
+        "reason_codes": [
+          "tier:production_or_customer_impact"
+        ],
+        "recommended_control": "block_standing_credential",
+        "summary": "Today this path is prod or customer impacting using standing credential with approval evidence not found and path-specific proof not found.",
+        "target_class": "production_impacting"
+      },
+      "unresolved_evidence": [
+        "approval",
+        "proof"
+      ]
+    },
+    "runtime_proven_items": 0,
+    "scan_coverage": {
+      "coverage_confidence": "complete",
+      "impact_statement": "Coverage for scanned inputs was complete enough to support scoped negative claims."
+    },
+    "standing_privilege_items": 1,
+    "total_items": 20
+  }
+}

@@ -1,0 +1,210 @@
+name: pr
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  security-events: write
+
+concurrency:
+  group: pr-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wave-sequence:
+    name: wave-sequence
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+
+      - name: Setup Python
+        uses: actions/setup-python@v6.2.0
+        with:
+          python-version: '3.13'
+
+      - name: Validate branch protection and wave sequencing contracts
+        run: |
+          scripts/check_branch_protection_contract.sh
+          scripts/check_wave_gates.sh
+
+  fast-lane:
+    name: fast-lane
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+
+      - name: Detect changed paths
+        id: changes
+        uses: dorny/paths-filter@v4.0.1
+        with:
+          filters: |
+            go:
+              - '**/*.go'
+              - 'go.mod'
+              - 'go.sum'
+              - 'cmd/**'
+              - 'core/**'
+              - 'internal/**'
+              - 'testinfra/**'
+            docs:
+              - 'README.md'
+              - 'docs/**'
+              - 'docs-site/**'
+              - 'product/wrkr.md'
+            python:
+              - 'scripts/**/*.py'
+            workflow_or_policy:
+              - '.github/workflows/**'
+              - '.github/required-checks.json'
+              - 'scripts/**/*.sh'
+
+      - name: Setup Go
+        uses: actions/setup-go@v6.3.0
+        with:
+          go-version-file: go.mod
+          check-latest: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v6.2.0
+        with:
+          python-version: '3.13'
+
+      - name: Setup Node
+        uses: actions/setup-node@v6.3.0
+        with:
+          node-version: '22'
+
+      - name: Install Python scanners
+        run: python -m pip install ruff==0.11.8 mypy==1.14.1 bandit==1.8.3
+
+      - name: Detect Python script files
+        id: pyfiles
+        shell: bash
+        run: |
+          if find scripts -type f \( -name '*.py' -o -name '*.pyi' \) -print -quit | grep -q .; then
+            echo "has_python=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_python=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fast lint and tests
+        run: |
+          make lint-fast
+          make test-fast
+          make test-contracts
+          scripts/validate_scenarios.sh
+          scripts/run_agent_benchmarks.sh --output .tmp/agent-benchmarks-pr.json
+
+      - name: Upload agent benchmark report
+        if: always()
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: agent-benchmark-pr
+          path: .tmp/agent-benchmarks-pr.json
+
+      - name: Docs parity and smoke subset
+        if: steps.changes.outputs.go == 'true' || steps.changes.outputs.docs == 'true' || steps.changes.outputs.workflow_or_policy == 'true'
+        run: |
+          make test-docs-consistency
+          make test-docs-storyline
+
+      - name: Docs site quality gates
+        if: steps.changes.outputs.docs == 'true' || steps.changes.outputs.workflow_or_policy == 'true'
+        run: |
+          make docs-site-install
+          make docs-site-audit-prod
+          make docs-site-lint
+          make docs-site-build
+          make docs-site-check
+
+      - name: Run ruff
+        if: steps.pyfiles.outputs.has_python == 'true' && steps.changes.outputs.python == 'true'
+        run: ruff check scripts
+
+      - name: Run mypy
+        if: steps.pyfiles.outputs.has_python == 'true' && steps.changes.outputs.python == 'true'
+        run: mypy --ignore-missing-imports scripts
+
+      - name: Run bandit
+        if: steps.pyfiles.outputs.has_python == 'true' && steps.changes.outputs.python == 'true'
+        run: bandit -q -r scripts
+
+      - name: Install gosec
+        if: steps.changes.outputs.go == 'true' || steps.changes.outputs.workflow_or_policy == 'true'
+        run: go install github.com/securego/gosec/v2/cmd/gosec@v2.23.0
+
+      - name: Run gosec
+        if: steps.changes.outputs.go == 'true' || steps.changes.outputs.workflow_or_policy == 'true'
+        run: |
+          "$(go env GOPATH)/bin/gosec" $(scripts/first_party_go_packages.sh)
+
+      - name: Install golangci-lint
+        if: steps.changes.outputs.go == 'true' || steps.changes.outputs.workflow_or_policy == 'true'
+        run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.0.1
+
+      - name: Run golangci-lint
+        if: steps.changes.outputs.go == 'true' || steps.changes.outputs.workflow_or_policy == 'true'
+        run: |
+          "$(go env GOPATH)/bin/golangci-lint" run --timeout=5m $(scripts/first_party_go_packages.sh)
+
+      - name: Install govulncheck
+        if: steps.changes.outputs.go == 'true' || steps.changes.outputs.workflow_or_policy == 'true'
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+
+      - name: Build binary for vulnerability scan
+        if: steps.changes.outputs.go == 'true' || steps.changes.outputs.workflow_or_policy == 'true'
+        run: go build -o .tmp/wrkr ./cmd/wrkr
+
+      - name: Run govulncheck
+        if: steps.changes.outputs.go == 'true' || steps.changes.outputs.workflow_or_policy == 'true'
+        run: |
+          "$(go env GOPATH)/bin/govulncheck" -mode=binary .tmp/wrkr
+
+      - name: Skip deep scanners for non-code changes
+        if: steps.changes.outputs.go != 'true' && steps.changes.outputs.python != 'true' && steps.changes.outputs.workflow_or_policy != 'true'
+        run: echo "no code, workflow, or policy changes; deep scanners skipped"
+
+  scan-contract:
+    name: scan-contract
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+
+      - name: Setup Go
+        uses: actions/setup-go@v6.3.0
+        with:
+          go-version-file: go.mod
+          check-latest: false
+
+      - name: Enforce scan JSON and exit-code contracts
+        run: |
+          go test ./testinfra/contracts -run 'TestRequiredChecks_EnforceWaveSequence1To2To3To4|TestScanContract_NoJSONOrExitRegressionAcrossWaves' -count=1
+          mkdir -p .tmp
+          go run ./cmd/wrkr scan --path scenarios/wrkr/scan-diff-no-noise/input/local-repos --json --quiet > .tmp/scan-contract.json
+          test -s .tmp/scan-contract.json
+
+  windows-smoke:
+    name: windows-smoke
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+
+      - name: Setup Go
+        uses: actions/setup-go@v6.3.0
+        with:
+          go-version-file: go.mod
+          check-latest: false
+
+      - name: Build and test smoke
+        shell: bash
+        run: |
+          mkdir -p .tmp
+          go build -o .tmp/wrkr ./cmd/wrkr
+          go test $(scripts/first_party_go_packages.sh) -count=1 -timeout=20m

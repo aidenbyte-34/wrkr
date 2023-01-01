@@ -1,0 +1,40 @@
+# Wrkr Schemas v1
+
+This directory contains versioned JSON/YAML schemas for Wrkr runtime and artifact contracts.
+
+- `cli/`: shared CLI success/error envelope contracts.
+- `assess/assessment-manifest.schema.json`: canonical repeatable-assessment manifest contract for `wrkr assess` output directories.
+- `agent-action-bom.schema.json`: canonical Agent Action BOM artifact contract for report and evidence outputs.
+- `evidence/external-control-evidence.schema.json`: canonical local sidecar contract for imported ownership, approval, branch, deployment, and policy control evidence.
+- `evidence/agentic-evidence-packets.schema.json`: canonical local sidecar contract for typed Agentic SDLC evidence packets.
+- `external-control-evidence.schema.json` is the canonical local external sidecar schema for ownership, approval, freshness, branch/deployment constraints, and control evidence refs.
+- `provenance/pr-mr-provenance.schema.json`: canonical local sidecar contract for provider-neutral PR/MR provenance, reviewers, approvals, checks, deployments, branch protections, and environment gates.
+- `proof-outputs/lifecycle-transition-record.schema.json` and `proof-outputs/evidence-record.schema.json`: Wrkr-specific proof record type schemas registered at emission time and usable with standalone `proof verify --custom-type-schema` for per-record schema validation.
+- Local declaration inputs now also include versioned `wrkr-control-declarations.yaml` / `.wrkr/control-declarations.yaml` semantics for declared owners, target classes, non-production paths, and control evidence links.
+- Agent Action BOM, report summary, and risk-report schemas now also carry additive policy-coverage, buyer-facing action-path posture (`control_state`, `risk_zone`, `review_burden`), normalized runtime-evidence/Gait coverage projection, additive imported control-evidence correlation metadata (`constraint_evidence_classes`, `constraint_evidence_refs`, external-control record counts, repo/service/workflow/environment correlation keys), optional `introduced_by` attribution fields, nested provider-neutral provenance detail, additive evidence-packet correlation fields, and the additive `github_workflow_token` credential kind used by the demo-readiness control-loop workflows.
+- Agent Action BOM summary now also carries additive `primary_view` workflow-BOM fields for the default or explicit `--focus-path` selection: selected `path_id`, selection reason, path map, evidence/control posture, governed-path before/after guidance, and appendix refs.
+- Report-summary contracts also include additive `evidence_packets` and `recent_pr_review` surfaces for local PR/MR review workflows that stay offline by default.
+- Report-summary contracts also include additive `workflow_highlights` and `focus_view` sections for workflow-first buyer reports and named low-click review presets.
+- Regress baseline/result contracts now also carry additive action-path comparison state (`action_paths_captured`, `action_paths[]`, `comparison_status`, `comparison_issues[]`, `drift_category_count`, and `drift_categories[]`) so recurring drift review can fail closed without implying a clean no-drift result.
+- Agent Action BOM summary contracts now also carry additive `drift_review` metadata when report or assess output is baseline-backed.
+- Action-path and BOM contracts also carry additive `evidence_decisions[]` and `contradictions[]` for source precedence, freshness, rejected candidates, and enterprise-evidence conflicts.
+- Report and BOM action-path contracts also carry `closure_requirements`, `lifecycle_queue`, `governance_disposition`, and `evidence_completeness` so accepted-risk, suppression, closure guidance, lifecycle ownership work, and evidence sufficiency stay explicit in v1.
+- `findings/`: finding and extension-detector descriptor contracts.
+- `inventory/` and `risk/`: deterministic privilege, credential-provenance, action-path, and govern-first contracts.
+- `manifest/`: open `wrkr-manifest.yaml` interoperability specification.
+- `regress/`: posture regression baseline and drift-result contracts.
+- `report/`: deterministic shareable report-summary contracts, including additive design-partner summary mode, expanded share-profile metadata, action-surface registry remediation, and field-selection redaction metadata.
+
+Canonical enum additions in the v1 schema line include:
+
+- `control_resolution_state`: `detected_control`, `declared_control`, `external_control_reference`, `no_visible_control`, `not_applicable`, `contradictory_control`
+- canonical evidence states: `verified`, `declared`, `inferred`, `unknown`, `contradictory`
+- freshness states: `fresh`, `stale`, `expired`, `unknown`
+- `target_class`: `production_impacting`, `release_adjacent`, `customer_data_adjacent`, `internal_tooling`, `developer_productivity`, `test_demo_sandbox`, `unknown`
+- `action_path_type`: `ai_assisted_workflow`, `agent_framework`, `automation_bot`, `ci_cd_workflow`, `legacy_script`, `plain_source_code`, `unknown_executable_path`
+- coverage-qualified absence states: `not_found_with_complete_coverage`, `not_found_with_reduced_coverage`, `not_scanned`, `unsupported_surface`, `candidate_parse_failed`
+- runtime absence states: `not_collected`, `not_applicable`, `missing_required`, `missing_for_control_claim`
+
+Compatibility aliases can remain present in v1 where existing consumers still expect them, but schema examples and user-facing docs should lead with the canonical evidence-state fields instead of unsupported blanket `missing_*` wording.
+
+Deterministic Sprint 2 example fixtures live under `testinfra/contracts/fixtures/sprint2/` and cover `external-control-evidence.schema.json`, `wrkr-control-declarations.yaml`, report action-path evidence decisions, contradictions, accepted-risk governance, lifecycle queue items, and `evidence_completeness`.
